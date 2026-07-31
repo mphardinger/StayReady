@@ -1,0 +1,28 @@
+2026-07-31T02:15:05Z stage=0 event=run-start note=COUNCIL_OF_LEGENDS_corpus_measurement
+2026-07-31T02:15:07Z stage=0 event=workdir-created path=research/council_of_legends
+2026-07-31T02:15:12Z stage=0 done=0 elapsed=7s spend=$0.00 errors=0 note=probe-begin hosts=18
+2026-07-31T02:15:17Z stage=0 done=18/18 elapsed=12s spend=$0.00 errors=18 quota_errors=0 note=probe-complete reachable=0 refused=18
+2026-07-31T02:15:18Z stage=0 event=proxy-status-captured note=recentRelayFailures=18 all_connect_rejected_403
+2026-07-31T02:15:20Z stage=0 event=STOP_CONDITION_EVAL stop_hosts_reachable=0/5 threshold=4 result=MET
+2026-07-31T02:15:20Z stage=0 event=HALT note=stages_1_through_4_not_executed
+2026-07-31T02:15:22Z stage=0 event=decision note=no-retry-on-403 rationale=run_rule_and_proxy_README_both_prohibit
+2026-07-31T02:15:23Z stage=0 event=decision note=no-alternate-transport note2=WebFetch_not_used_as_bypass_for_refused_hosts
+2026-07-31T02:15:30Z stage=0 event=artifact-written file=reachability_2026-07-31.md
+2026-07-31T02:15:35Z stage=0 event=artifact-written file=RUN_FAILED_2026-07-31.md
+2026-07-31T02:16:00Z stage=5 event=begin note=tool-promotion-only stages_1_2_3_4_produced_no_data
+2026-07-31T02:16:40Z stage=5 event=written file=scripts/config.example.json
+2026-07-31T02:16:45Z stage=5 event=written file=scripts/col_common.py
+2026-07-31T02:17:10Z stage=5 event=written file=scripts/measure_corpus.py
+2026-07-31T02:17:30Z stage=5 event=written file=scripts/tests/test_measure_corpus.py
+2026-07-31T02:17:45Z stage=5 event=REPRODUCTION_TEST target=measure_corpus.py assertions=28 passed=28 failed=0 result=PASS
+2026-07-31T02:18:10Z stage=5 event=written file=scripts/enumerate_sources.py
+2026-07-31T02:18:15Z stage=5 event=selftest target=enumerate_sources.py assertions=6 passed=6 result=PASS scope=pure_helpers_only
+2026-07-31T02:18:30Z stage=5 event=written file=scripts/assign_tiers.py
+2026-07-31T02:18:35Z stage=5 event=selftest target=assign_tiers.py assertions=10 passed=10 result=PASS
+2026-07-31T02:18:50Z stage=5 event=written file=scripts/preflight_reachability.py
+2026-07-31T02:19:05Z stage=5 event=REPRODUCTION_TEST target=preflight_reachability.py result=PASS note=reproduced_18of18_refused_exit_code_2
+2026-07-31T02:19:20Z stage=5 event=written file=scripts/README.md note=per_script_verification_status_table
+2026-07-31T02:19:30Z stage=5 event=written file=corrections_carried_2026-07-31.md
+2026-07-31T02:19:40Z stage=5 event=UNVERIFIED_MARKED targets=enumerate_sources_network_adapters,measure_corpus_download_layer rationale=no_reachable_host_to_test_against
+2026-07-31T02:20:00Z stage=5 event=written file=run_summary_2026-07-31.md
+2026-07-31T02:20:05Z stage=0 event=run-end result=RUN_FAILED_AT_STAGE_0 figures_measured=0 spend_stage4=$0.00

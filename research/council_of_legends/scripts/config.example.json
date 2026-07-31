@@ -1,0 +1,118 @@
+{
+  "_comment": "COL corpus measurement config. Copy to config.json and edit. No figure names and no paths are hardcoded in any script; everything they need comes from this file or the CLI.",
+
+  "run_date": "2026-07-31",
+
+  "paths": {
+    "work_dir": ".",
+    "data_dir": "data",
+    "logs_dir": "logs",
+    "cache_dir": "data/text_cache",
+    "candidates_file": "data/candidates_{run_date}.jsonl",
+    "measurements_file": "data/measurements_{run_date}.jsonl",
+    "heartbeat_file": "logs/heartbeat_{run_date}.log",
+    "reachability_file": "reachability_{run_date}.md",
+    "tier_a_file": "col_tier_a_deep_{run_date}.md",
+    "tier_b_file": "col_tier_b_mid_{run_date}.md",
+    "tier_c_file": "col_tier_c_floor_{run_date}.md",
+    "unmeasured_file": "col_unmeasured_{run_date}.md"
+  },
+
+  "http": {
+    "user_agent": "COL-Research/1.0 (corpus measurement; contact: set-me@example.com)",
+    "timeout_seconds": 30,
+    "max_retries": 3,
+    "retry_backoff_seconds": [2, 4, 8],
+    "rate_limit_delay_seconds": 1.0,
+    "_retry_policy": "Retry ONLY on timeout, connection reset, 429, and 5xx. Never retry 403 or 407 - those are policy denials; record and move on."
+  },
+
+  "tiers": {
+    "_comment": "Tier is an OUTPUT. These are the boundaries only; nothing preassigns a figure.",
+    "tier_c_max_exclusive": 50000,
+    "tier_b_max_exclusive": 250000,
+    "boundary_proximity_pct": 10,
+    "reference_only_max_words": 30000
+  },
+
+  "measurement": {
+    "public_domain_death_year_before": 1930,
+    "count_apparatus_separately": true,
+    "exclude_index_volumes": true,
+    "concentration_flag_pct": {
+      "tier_c": 70,
+      "tier_b": 60,
+      "tier_a": 60
+    },
+    "tier_c_min_temporal_span_years": 5,
+    "tier_c_min_distinct_audiences": 2,
+    "attribution_risk_threshold_pct": 70
+  },
+
+  "heartbeat": {
+    "stage1_every_n_candidates": 250,
+    "stage2_every_n_figures": 50,
+    "stage4_every_n_figures": 25
+  },
+
+  "stage4": {
+    "cost_ceiling_usd": 20.0,
+    "checkpoint_every_n_figures": 25,
+    "stop_at_pct_of_ceiling": 80,
+    "tier_order": ["B", "A", "C"]
+  },
+
+  "sources": {
+    "_comment": "enabled=false sources are skipped and logged, not silently dropped.",
+    "gutendex":            {"enabled": true,  "base": "https://gutendex.com",             "kind": "api"},
+    "gutenberg":           {"enabled": true,  "base": "https://www.gutenberg.org",        "kind": "api"},
+    "wikisource":          {"enabled": true,  "base": "https://en.wikisource.org",        "kind": "mediawiki", "author_namespace": 102},
+    "wikidata":            {"enabled": true,  "base": "https://query.wikidata.org",       "kind": "sparql"},
+    "internet_archive":    {"enabled": true,  "base": "https://archive.org",              "kind": "api"},
+    "hathitrust":          {"enabled": true,  "base": "https://catalog.hathitrust.org",   "kind": "api"},
+    "founders_online":     {"enabled": true,  "base": "https://founders.archives.gov",    "kind": "api"},
+    "oll":                 {"enabled": true,  "base": "https://oll.libertyfund.org",      "kind": "crawl"},
+    "docsouth":            {"enabled": true,  "base": "https://docsouth.unc.edu",         "kind": "crawl"},
+    "ccel":                {"enabled": true,  "base": "https://ccel.org",                 "kind": "crawl"},
+    "standard_ebooks":     {"enabled": true,  "base": "https://standardebooks.org",       "kind": "crawl"},
+    "avalon":              {"enabled": true,  "base": "https://avalon.law.yale.edu",      "kind": "crawl"},
+    "making_of_america":   {"enabled": true,  "base": "https://quod.lib.umich.edu",       "kind": "crawl"},
+    "presidency_project":  {"enabled": true,  "base": "https://www.presidency.ucsb.edu",  "kind": "crawl"},
+    "gallica":             {"enabled": true,  "base": "https://gallica.bnf.fr",           "kind": "api"},
+    "perseus":             {"enabled": true,  "base": "https://www.perseus.tufts.edu",    "kind": "crawl"},
+    "hansard":             {"enabled": true,  "base": "https://api.parliament.uk",        "kind": "crawl"},
+    "chronicling_america": {"enabled": true,  "base": "https://chroniclingamerica.loc.gov","kind": "api"}
+  },
+
+  "preflight": {
+    "_comment": "STOP if fewer than stop_min_reachable of stop_hosts answer.",
+    "stop_min_reachable": 4,
+    "stop_hosts": [
+      "www.gutenberg.org",
+      "en.wikisource.org",
+      "archive.org",
+      "founders.archives.gov",
+      "catalog.hathitrust.org"
+    ],
+    "probe_urls": {
+      "www.gutenberg.org": "https://www.gutenberg.org/ebooks/search/?query=test",
+      "gutendex.com": "https://gutendex.com/books/?search=lincoln",
+      "en.wikisource.org": "https://en.wikisource.org/w/api.php?action=query&format=json&list=allpages&apnamespace=102&aplimit=2",
+      "query.wikidata.org": "https://query.wikidata.org/sparql?query=SELECT%20%3Fx%20WHERE%20%7B%7D%20LIMIT%201&format=json",
+      "archive.org": "https://archive.org/advancedsearch.php?q=test&fl%5B%5D=identifier&rows=1&output=json",
+      "founders.archives.gov": "https://founders.archives.gov/",
+      "catalog.hathitrust.org": "https://catalog.hathitrust.org/api/volumes/brief/json/oclc:424023",
+      "oll.libertyfund.org": "https://oll.libertyfund.org/",
+      "docsouth.unc.edu": "https://docsouth.unc.edu/",
+      "ccel.org": "https://ccel.org/",
+      "standardebooks.org": "https://standardebooks.org/ebooks",
+      "avalon.law.yale.edu": "https://avalon.law.yale.edu/",
+      "quod.lib.umich.edu": "https://quod.lib.umich.edu/m/moa/",
+      "www.presidency.ucsb.edu": "https://www.presidency.ucsb.edu/",
+      "gallica.bnf.fr": "https://gallica.bnf.fr/",
+      "www.perseus.tufts.edu": "https://www.perseus.tufts.edu/hopper/",
+      "api.parliament.uk": "https://api.parliament.uk/historic-hansard/index.html",
+      "chroniclingamerica.loc.gov": "https://chroniclingamerica.loc.gov/search/pages/results/?format=json&andtext=test&rows=1"
+    }
+  }
+}
